@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ExamGuard | Monitoring Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f7;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .container-fluid {
+            max-width: 1550px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(30,64,175,0.15);
+        }
+
+        .header h1 {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            margin-bottom: 0;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.25s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .summary-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1d4ed8;
+            margin-top: 10px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 26px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .section-title {
+            color: #172554;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .filter-card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-select {
+            max-width: 350px;
+            padding: 12px;
+            border-radius: 9px;
+            border-color: #cbd5e1;
+        }
+
+        .table {
+            vertical-align: middle;
+            font-size: 14px;
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+
+        .table thead th {
+            background: #eff4ff;
+            color: #172554;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 15px;
+        }
+
+        .table td {
+            padding: 13px 15px;
+            color: #334155;
+        }
+
+        .table tbody tr:hover {
+            background: #f1f6ff;
+        }
+
+        .table-responsive {
+            border-radius: 10px;
+        }
+
+        .status-badge {
+            background: #fff1f2;
+            color: #be123c;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .report-link {
+            background: #2563eb;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .report-link:hover {
+            background: #172554;
+            color: white;
+        }
+
+        .empty-message {
+            color: #64748b;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 9px;
+            margin: 0;
+        }
+
+        .score-progress {
+            width: 125px;
+            height: 10px;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .score-low {
+            accent-color: #16a34a;
+        }
+
+        .score-medium {
+            accent-color: #eab308;
+        }
+
+        .score-high {
+            accent-color: #dc2626;
+        }
+
+        .badge {
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            padding: 35px 0 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid px-4 py-4">
+
+    <!-- Dashboard Header -->
+    <div class="header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <h1>🛡️ ExamGuard</h1>
+                <h5>Monitoring Dashboard</h5>
+                <p>Online Examination Monitoring and Integrity Analytics Platform</p>
+            </div>
+
+            <a href="{{ url_for('export_csv') }}"
+               class="btn btn-success">
+                Download CSV Report
+            </a>
+            <a href="{{ url_for('export_json') }}" class="btn btn-outline-primary">
+            Download JSON
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Session Filter -->
+    <div class="filter-card">
+        <h2 class="section-title">Filter Dashboard by Session</h2>
+
+        <form method="GET" action="{{ url_for('dashboard') }}">
+            <select name="session_id"
+                    class="form-select"
+                    onchange="this.form.submit()">
+
+                <option value="all"
+                    {% if selected_session == "all" %}selected{% endif %}>
+                    All Sessions
+                </option>
+
+                {% for session in sessions %}
+                <option value="{{ session['session_id'] }}"
+                    {% if selected_session == session['session_id']|string %}selected{% endif %}>
+                    Session {{ session['session_id'] }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </form>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-label">Face-Absence Records</div>
+                <div class="summary-number">{{ records|length }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-label">Integrity Events</div>
+                <div class="summary-number">{{ events|length }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-label">Exam Sessions</div>
+                <div class="summary-number">{{ sessions|length }}</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Face Absence Records -->
+    <div class="section-card">
+        <h2 class="section-title">Face-Absence Records</h2>
+
+        {% if records %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Absence ID</th>
+                        <th>Session ID</th>
+                        <th>Username</th>
+                        <th>Absence Start</th>
+                        <th>Presence Return</th>
+                        <th>Duration (sec)</th>
+                        <th>Question No.</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record["absence_id"] }}</td>
+                        <td>{{ record["session_id"] }}</td>
+                        <td>{{ record["username"] }}</td>
+                        <td>{{ record["absence_start"] }}</td>
+                        <td>{{ record["presence_return"] or "Not returned" }}</td>
+                        <td>{{ "%.2f"|format(record["duration_seconds"]) }}</td>
+                        <td>{{ record["question_no"] }}</td>
+                        <td>
+                            <span class="status-badge">
+                                {{ record["status"] }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-message">No face-absence records found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Integrity Event Records -->
+    <div class="section-card">
+        <h2 class="section-title">Integrity Event Records</h2>
+
+        {% if events %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        {% for column in events[0].keys() %}
+                            <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        {% for column in event.keys() %}
+                            <td>{{ event[column] }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-message">No integrity events found.</p>
+        {% endif %}
+    </div>
+
+    <!-- K-Means Session Clustering -->
+    <div class="section-card">
+        <h2 class="section-title">AI-Based Session Clustering (K-Means)</h2>
+
+        <p class="text-muted mb-3">
+            Examination sessions are grouped using integrity scores,
+            integrity event counts and face-absence counts.
+        </p>
+
+        {% if cluster_analysis %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Integrity Score</th>
+                        <th>Event Count</th>
+                        <th>Face Absence Count</th>
+                        <th>Cluster</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in cluster_analysis %}
+                    <tr>
+                        <td>{{ item.session_id }}</td>
+                        <td>{{ item.integrity_score }}</td>
+                        <td>{{ item.event_count }}</td>
+                        <td>{{ item.absence_count }}</td>
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                Cluster {{ item.cluster }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-message">
+                At least two examination sessions are required for clustering.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- Integrity Score Distribution Chart -->
+    <div class="section-card">
+        <h2 class="section-title">Session Integrity Score Distribution</h2>
+
+        {% if session_analysis %}
+        <div class="chart-container">
+            <canvas id="integrityChart"></canvas>
+        </div>
+        {% else %}
+            <p class="empty-message">
+                No session score data is available for the chart.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- Session Risk Overview -->
+    <div class="section-card">
+        <h2 class="section-title">Session Risk Overview</h2>
+
+        {% if session_analysis %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Integrity Score</th>
+                        <th>Risk Level</th>
+                        <th>Integrity Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in session_analysis %}
+                    <tr>
+
+                        <td>
+                            <a href="{{ url_for('session_details', session_id=item['session_id']) }}"
+                               class="btn btn-sm btn-outline-primary">
+                                View Session {{ item["session_id"] }}
+                            </a>
+                        </td>
+
+                        <td>
+                            <strong>{{ item["score"] }}/100</strong>
+
+                            {% if item["risk"] == "LOW" %}
+                                <progress class="score-progress score-low"
+                                          value="{{ item['score'] }}"
+                                          max="100"></progress>
+                            {% elif item["risk"] == "MEDIUM" %}
+                                <progress class="score-progress score-medium"
+                                          value="{{ item['score'] }}"
+                                          max="100"></progress>
+                            {% else %}
+                                <progress class="score-progress score-high"
+                                          value="{{ item['score'] }}"
+                                          max="100"></progress>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item["risk"] == "LOW" %}
+                                <span class="badge bg-success">LOW</span>
+                            {% elif item["risk"] == "MEDIUM" %}
+                                <span class="badge bg-warning text-dark">MEDIUM</span>
+                            {% else %}
+                                <span class="badge bg-danger">HIGH</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item["status"] == "SUSPICIOUS" %}
+                                <span class="badge bg-danger">SUSPICIOUS</span>
+                            {% else %}
+                                <span class="badge bg-success">NORMAL</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-message">No session analysis available.</p>
+        {% endif %}
+    </div>
+
+    <!-- AI-Generated Integrity Reports -->
+    <div class="section-card">
+        <h2 class="section-title">AI-Generated Integrity Reports</h2>
+
+        {% if sessions %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>AI Integrity Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for session in sessions %}
+                    <tr>
+                        <td>{{ session["session_id"] }}</td>
+                        <td>
+                            <a href="{{ url_for('ai_report_page', session_id=session['session_id']) }}"
+                               target="_blank"
+                               class="report-link">
+                                Generate / View Report
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-message">No exam sessions available.</p>
+        {% endif %}
+    </div>
+        <!-- Screenshot Evidence Images -->
+    <div class="section-card">
+        <h2 class="section-title">📸 Screenshot Evidence Images</h2>
+
+        {% if evidence_files %}
+        <div class="row g-4">
+            {% for evidence in evidence_files %}
+            <div class="col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    <a href="{{ url_for('view_evidence', filename=evidence['filename']) }}"
+                       target="_blank">
+                        <img src="{{ url_for('view_evidence', filename=evidence['filename']) }}"
+                             class="card-img-top"
+                             alt="Exam Evidence Screenshot"
+                             style="height: 200px; object-fit: cover;">
+                    </a>
+
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            Session {{ evidence['session_id'] }}
+                        </h6>
+                        <p class="text-muted small mb-0">
+                            {{ evidence['filename'] }}
+                        </p>
+                        <a href="{{ url_for('view_evidence', filename=evidence['filename']) }}"
+                           target="_blank"
+                           class="btn btn-sm btn-outline-primary mt-3">
+                            View Full Image
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="empty-message">
+                No screenshot evidence available.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        ExamGuard | Online Examination Monitoring & Integrity Analytics
+    </div>
+
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Integrity Score Chart -->
+{% if session_analysis %}
+<script>
+    const integrityLabels = [
+        {% for item in session_analysis %}
+            "Session {{ item['session_id'] }}",
+        {% endfor %}
+    ];
+
+    const integrityScores = [
+        {% for item in session_analysis %}
+            {{ item['score'] }},
+        {% endfor %}
+    ];
+
+    const chartCanvas = document.getElementById("integrityChart");
+
+    new Chart(chartCanvas, {
+        type: "bar",
+
+        data: {
+            labels: integrityLabels,
+
+            datasets: [{
+                label: "Integrity Score",
+                data: integrityScores,
+                backgroundColor: "rgba(20, 160, 130, 0.7)",
+                borderColor: "rgba(20, 130, 110, 1)",
+                borderWidth: 1,
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    min: 0,
+                    max: 100,
+
+                    title: {
+                        display: true,
+                        text: "Integrity Score"
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: "Exam Sessions"
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+</body>
+</html>

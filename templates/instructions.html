@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamGuard | Instructions</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .icon {
+            font-size: 45px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .welcome {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            margin-bottom: 20px;
+        }
+
+        .instruction {
+            display: flex;
+            gap: 15px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            color: #334155;
+        }
+
+        .number {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">🛡️</div>
+
+    <h1>ExamGuard</h1>
+
+    <p class="welcome">Welcome, {{ user }}! Please read the instructions carefully.</p>
+
+    <h2>Examination Guidelines</h2>
+
+    <div class="instruction">
+        <span class="number">01</span>
+        <span>Avoid switching tabs or leaving the examination window.</span>
+    </div>
+
+    <div class="instruction">
+        <span class="number">02</span>
+        <span>Ensure no other person is present during the examination.</span>
+    </div>
+
+    <div class="instruction">
+        <span class="number">03</span>
+        <span>Keep your webcam unobstructed and remain visible on camera.</span>
+    </div>
+
+    <div class="instruction">
+        <span class="number">04</span>
+        <span>Stay focused and complete the examination independently.</span>
+    </div>
+
+    <div class="note">
+        📌 Your examination session will be monitored for integrity events and face presence.
+    </div>
+
+    <form action="/confirm">
+        <button type="submit">Proceed to Exam →</button>
+    </form>
+
+    <div class="footer">
+        ExamGuard | Secure Online Examination Monitoring
+    </div>
+
+</div>
+
+</body>
+</html>

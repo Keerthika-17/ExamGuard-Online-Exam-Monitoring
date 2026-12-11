@@ -1,0 +1,1309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Exam</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #eaf0f8, #f8fafc);
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #1e293b;
+    }
+
+    /* Exam Start Screen */
+    #examStartScreen {
+        max-width: 650px;
+        margin: 100px auto;
+        padding: 55px 35px;
+        text-align: center;
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 15px 45px rgba(15, 23, 42, 0.12);
+        border-top: 6px solid #2563eb;
+    }
+
+    #examStartScreen h1 {
+        font-size: 34px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 15px;
+    }
+
+    #examStartScreen p {
+        color: #64748b;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    /* Main Exam Panel */
+    #examContent {
+        max-width: 1100px;
+        margin: 35px auto;
+        padding: 35px;
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    #examContent > h1 {
+        font-size: 30px;
+        font-weight: 800;
+        color: #0f172a;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 18px;
+        margin-bottom: 25px;
+    }
+
+    /* Webcam Monitoring */
+    #faceMonitor {
+        background: #f1f5f9;
+        border: 1px solid #dbe3ef;
+        padding: 22px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    #faceMonitor h3 {
+        color: #1e40af;
+        font-weight: 700;
+        margin-top: 0;
+    }
+
+    #cameraStatus {
+        color: #15803d;
+        font-weight: 700;
+    }
+
+    #cameraPreview {
+        max-width: 100%;
+        height: auto;
+        border: 3px solid #cbd5e1;
+        border-radius: 14px;
+        background: #0f172a;
+    }
+
+    /* Timer */
+    #examContent > h2 {
+        display: inline-block;
+        background: #eff6ff;
+        color: #1e40af;
+        padding: 14px 22px;
+        border-radius: 12px;
+        font-size: 21px;
+        margin-bottom: 25px;
+    }
+
+    #timer {
+        color: #dc2626;
+        font-size: 26px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Question */
+    #questionText {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.7;
+        color: #0f172a;
+        margin: 25px 0;
+    }
+
+    /* Answer Options */
+    #optionsContainer {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 22px;
+        line-height: 3;
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+    #optionsContainer input[type="radio"] {
+        accent-color: #2563eb;
+        transform: scale(1.2);
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+    /* Buttons */
+    button {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: white;
+        border: none;
+        padding: 13px 25px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    button:hover {
+        background: #1e40af;
+        transform: translateY(-1px);
+        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Warning Box */
+    #warningBox {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(90%, 450px);
+        padding: 30px;
+        background: white;
+        border-radius: 18px;
+        border-top: 6px solid #dc2626;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        z-index: 9999;
+        text-align: center;
+    }
+
+    #warningBox h2 {
+        color: #dc2626;
+        font-weight: 800;
+    }
+
+    #warningMessage {
+        color: #475569;
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 20px 0;
+    }
+
+    #warningBox button {
+        margin: 5px;
+    }
+
+    #reenterFullscreen {
+        background: #dc2626;
+    }
+
+    /* Responsive Layout */
+    @media (max-width: 768px) {
+        #examStartScreen {
+            margin: 30px 15px;
+            padding: 35px 20px;
+        }
+
+        #examContent {
+            margin: 15px;
+            padding: 22px;
+        }
+
+        #examContent > h1 {
+            font-size: 25px;
+        }
+
+        #questionText {
+            font-size: 19px;
+        }
+
+        #faceMonitor {
+            padding: 15px;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+    <!-- 1. EXAM START SCREEN -->
+
+    <div id="examStartScreen">
+        <h1>Ready to Begin?</h1>
+        <p>Click below to enter fullscreen and start the exam.</p>
+
+        <button type="button" id="startExamFullscreen">
+            Enter Fullscreen &amp; Start Exam
+        </button>
+    </div>
+
+
+    <!-- 2. EXAM CONTENT -->
+
+    <div id="examContent" style="display: none;">
+
+        <h1>Online Exam</h1>
+
+        <!-- Face Monitoring -->
+        <div id="faceMonitor">
+            <h3>Face Monitoring</h3>
+
+            <p>
+                Camera Status:
+                <span id="cameraStatus">Not started</span>
+            </p>
+
+            <video
+                id="cameraPreview"
+                width="320"
+                height="240"
+                autoplay
+                muted
+                playsinline
+                style="background: #222; border-radius: 8px;"
+            ></video>
+        </div>
+
+        <!-- Timer -->
+        <h2>
+    Time Left:
+    <span id="timer">10:00</span>
+</h2>
+
+<button type="button" id="pauseExam">Pause Exam</button>
+<button type="button" id="resumeExam" style="display:none;">
+    Resume Exam
+</button>
+
+<p id="pauseStatus" style="color:#dc2626;font-weight:bold;"></p>
+
+        <!-- Exam Form -->
+        <form id="examForm">
+
+            <p id="questionText">
+                {{ question.question }}
+            </p>
+
+            <div id="optionsContainer">
+                {% for option in question.options %}
+                    <input
+                        type="radio"
+                        name="answer"
+                        value="{{ option }}"
+                        required
+                    >
+                    {{ option }}
+                    <br>
+                {% endfor %}
+            </div>
+
+            <button type="submit">Next</button>
+
+        </form>
+
+    </div>
+
+
+    <!-- 3. WARNING BOX -->
+
+    <div id="warningBox" style="display: none;">
+
+        <h2>⚠️ Warning</h2>
+
+        <p id="warningMessage"></p>
+
+        <button type="button" id="warningOk">OK</button>
+
+        <button
+            type="button"
+            id="reenterFullscreen"
+            style="display: none;"
+        >
+            Re-enter Fullscreen
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // 4. GET HTML ELEMENTS
+
+        const cameraPreview =
+            document.getElementById("cameraPreview");
+
+        const cameraStatus =
+            document.getElementById("cameraStatus");
+
+        const timer =
+            document.getElementById("timer");
+
+        const examForm =
+            document.getElementById("examForm");
+
+        const warningBox =
+            document.getElementById("warningBox");
+
+        const warningMessage =
+            document.getElementById("warningMessage");
+
+        const warningOk =
+            document.getElementById("warningOk");
+
+        const reenterFullscreen =
+            document.getElementById("reenterFullscreen");
+
+        const questionText =
+            document.getElementById("questionText");
+
+        const optionsContainer =
+            document.getElementById("optionsContainer");
+
+        const startExamFullscreen =
+            document.getElementById("startExamFullscreen");
+
+        const examStartScreen =
+            document.getElementById("examStartScreen");
+
+        const examContent =
+            document.getElementById("examContent");
+
+
+        // 5. SHARED VARIABLES
+
+        let cameraStream = null;
+        let cameraStartPromise = null;
+
+        let timeLeft = 600;
+        let warnings = 0;
+        let monitoringActive = false;
+
+        let currentWarningNumber = 0;
+        let warningRequestInProgress = false;
+        let tabSwitchInProgress = false;
+        let fullscreenWarningTimer = null;
+        let timerInterval = null;
+        let examPaused = false;
+
+        // Face-monitoring variables
+        let faceCheckInterval = null;
+        let faceCheckInProgress = false;
+
+
+        // 6. SEND A CAMERA FRAME TO FLASK
+
+        async function sendCameraFrame() {
+
+            if (
+                !monitoringActive ||
+                !cameraStream ||
+                !cameraStream.active
+            ) {
+                return;
+            }
+
+            // Prevent overlapping frame requests.
+            if (faceCheckInProgress) {
+                return;
+            }
+
+            const video = cameraPreview;
+
+            if (
+                video.readyState < 2 ||
+                video.videoWidth === 0 ||
+                video.videoHeight === 0
+            ) {
+                return;
+            }
+
+            faceCheckInProgress = true;
+
+            try {
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+
+                const context = canvas.getContext("2d");
+
+                context.drawImage(
+                    video,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                const blob = await new Promise(resolve => {
+                    canvas.toBlob(
+                        resolve,
+                        "image/jpeg",
+                        0.7
+                    );
+                });
+
+                if (!blob) {
+                    console.warn("Could not create camera image.");
+                    return;
+                }
+
+                const formData = new FormData();
+
+                formData.append("frame", blob, "frame.jpg");
+
+                const response = await fetch("/face_status", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    console.warn(
+                        "Face detection request failed:",
+                        data.error
+                    );
+                    return;
+                }
+
+                console.log("Face status:", data.status);
+
+                console.log(
+                    "Frame checked at:",
+                    new Date().toLocaleTimeString()
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Could not send camera frame:",
+                    error
+                );
+
+            } finally {
+
+                faceCheckInProgress = false;
+
+            }
+        }
+        // CAPTURE AND SAVE SCREENSHOT EVIDENCE
+
+async function captureEvidence(reason) {
+
+    if (
+        !cameraStream ||
+        !cameraStream.active ||
+        cameraPreview.videoWidth === 0
+    ) {
+        console.warn("Camera unavailable for evidence capture.");
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = cameraPreview.videoWidth;
+    canvas.height = cameraPreview.videoHeight;
+
+    const context = canvas.getContext("2d");
+
+    context.drawImage(
+        cameraPreview,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    const image = canvas.toDataURL("image/jpeg", 0.8);
+
+    try {
+
+        const response = await fetch("/save_evidence", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                image: image,
+                reason: reason
+            })
+
+        });
+
+        const data = await response.json();
+
+        console.log("Evidence capture:", data);
+
+    } catch (error) {
+
+        console.error("Evidence capture failed:", error);
+
+    }
+}
+
+
+        // 7. START CONTINUOUS FACE MONITORING
+
+        function startFaceMonitoring() {
+
+            if (!monitoringActive) {
+                console.log(
+                    "Face monitoring not started: exam is inactive."
+                );
+                return;
+            }
+
+            // Do not create duplicate intervals.
+            if (faceCheckInterval !== null) {
+                console.log(
+                    "Face monitoring loop already running."
+                );
+                return;
+            }
+
+            console.log("Face monitoring loop started.");
+
+            // Check a fresh camera frame every 3 seconds.
+            faceCheckInterval = setInterval(function () {
+
+                if (!monitoringActive) {
+                    stopFaceMonitoring();
+                    return;
+                }
+
+                console.log("Checking a new camera frame...");
+
+                sendCameraFrame();
+
+            }, 3000);
+        }
+
+
+        // Stop repeated face checks when the exam ends.
+
+        function stopFaceMonitoring() {
+
+            if (faceCheckInterval !== null) {
+                clearInterval(faceCheckInterval);
+                faceCheckInterval = null;
+            }
+
+            console.log("Face monitoring loop stopped.");
+        }
+
+
+        // 8. CAMERA STARTUP
+
+        async function startCamera() {
+
+            // Reuse an existing active camera stream.
+            if (cameraStream && cameraStream.active) {
+
+                cameraPreview.srcObject = cameraStream;
+
+                try {
+
+                    await cameraPreview.play();
+
+                    cameraStatus.textContent = "Camera running";
+
+                    await sendCameraFrame();
+
+                    // IMPORTANT: start monitoring on camera reuse too.
+                    startFaceMonitoring();
+
+                } catch (error) {
+
+                    console.error(
+                        "Camera preview playback issue:",
+                        error
+                    );
+
+                }
+
+                return;
+            }
+
+            // Do not create duplicate camera requests.
+            if (cameraStartPromise) {
+                return cameraStartPromise;
+            }
+
+            if (
+                !navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia
+            ) {
+
+                cameraStatus.textContent = "Camera unavailable";
+
+                console.error(
+                    "Camera API unavailable. Check browser permissions and page security."
+                );
+
+                return;
+            }
+
+            cameraStatus.textContent =
+                "Requesting camera permission";
+
+            console.log("1. Requesting camera permission");
+
+            cameraStartPromise = (async function () {
+
+                try {
+
+                    const stream =
+                        await navigator.mediaDevices.getUserMedia({
+                            video: true,
+                            audio: false
+                        });
+
+                    cameraStream = stream;
+
+                    cameraPreview.srcObject = cameraStream;
+
+                    await cameraPreview.play();
+
+                    cameraStatus.textContent = "Camera running";
+
+                    console.log("2. Camera permission granted");
+                    console.log("3. Camera stream started");
+
+                    // Perform the first face check.
+                    await sendCameraFrame();
+
+                    // IMPORTANT: start the repeating loop after
+                    // the first successful camera startup.
+                    startFaceMonitoring();
+
+                } catch (error) {
+
+                    console.error(
+                        "CAMERA ERROR:",
+                        error.name,
+                        error.message
+                    );
+
+                    cameraStatus.textContent =
+                        "Camera error: " + error.name;
+
+                } finally {
+
+                    cameraStartPromise = null;
+
+                }
+
+            })();
+
+            return cameraStartPromise;
+        }
+
+
+        // 9. TIMER
+
+        function startTimer() {
+
+            if (timerInterval !== null) {
+                return;
+            }
+
+            timerInterval = setInterval(function () {
+
+                timeLeft--;
+
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+
+                timer.textContent =
+                    String(minutes).padStart(2, "0") +
+                    ":" +
+                    String(seconds).padStart(2, "0");
+
+                if (timeLeft <= 0) {
+
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+
+                    examForm.submit();
+
+                }
+
+            }, 1000);
+        }
+        // PAUSE AND RESUME EXAM
+
+const pauseExamBtn = document.getElementById("pauseExam");
+const resumeExamBtn = document.getElementById("resumeExam");
+const pauseStatus = document.getElementById("pauseStatus");
+
+pauseExamBtn.addEventListener("click", function () {
+
+    if (!monitoringActive || examPaused) return;
+
+    examPaused = true;
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    stopFaceMonitoring();
+
+    pauseExamBtn.style.display = "none";
+    resumeExamBtn.style.display = "inline-block";
+
+    pauseStatus.textContent = "Exam Paused";
+});
+
+resumeExamBtn.addEventListener("click", function () {
+
+    if (!examPaused) return;
+
+    examPaused = false;
+
+    pauseExamBtn.style.display = "inline-block";
+    resumeExamBtn.style.display = "none";
+
+    pauseStatus.textContent = "";
+
+    startTimer();
+    startFaceMonitoring();
+});
+
+
+        // 10. WARNING DISPLAY
+
+        function showWarning(warningNumber, reason) {
+
+            currentWarningNumber = warningNumber;
+
+            warningMessage.textContent =
+                "Warning " +
+                warningNumber +
+                "/3: " +
+                reason;
+
+            warningBox.style.display = "block";
+            warningOk.style.display = "inline-block";
+            reenterFullscreen.style.display = "none";
+        }
+
+
+        function showFullscreenWarning(warningNumber) {
+
+            currentWarningNumber = warningNumber;
+
+            warningMessage.textContent =
+                "Warning " +
+                warningNumber +
+                "/3: You have exited fullscreen. " +
+                "Please return to fullscreen to continue the exam.";
+
+            warningBox.style.display = "block";
+            warningOk.style.display = "none";
+            reenterFullscreen.style.display = "block";
+        }
+
+
+        // 11. WARNING OK BUTTON
+
+        warningOk.addEventListener("click", function () {
+            warningBox.style.display = "none";
+        });
+
+
+        // 12. RE-ENTER FULLSCREEN
+
+        async function reenterExamFullscreen() {
+
+            try {
+
+                await document.documentElement.requestFullscreen();
+
+                console.log("Fullscreen restored");
+
+                warningBox.style.display = "none";
+                reenterFullscreen.style.display = "none";
+                warningOk.style.display = "block";
+
+                // Reuse the existing camera stream.
+                startCamera();
+
+            } catch (error) {
+
+                console.error(
+                    "Could not restore fullscreen:",
+                    error
+                );
+
+            }
+        }
+
+
+        reenterFullscreen.addEventListener(
+            "click",
+            reenterExamFullscreen
+        );
+
+
+        // 13. TAB SWITCH DETECTION
+
+        document.addEventListener(
+            "visibilitychange",
+            function () {
+
+                if (document.hidden) {
+
+                    if (!monitoringActive) {
+                        return;
+                    }
+                    captureEvidence("Tab switch");
+
+                    tabSwitchInProgress = true;
+
+                    fetch("/log_event", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            event_type: "TAB_SWITCH",
+                            details: "Student switched away from the exam"
+                        })
+
+                    }).catch(function (error) {
+
+                        console.error(
+                            "Event logging error:",
+                            error
+                        );
+
+                    });
+
+
+                    if (warningRequestInProgress) {
+                        return;
+                    }
+
+                    warningRequestInProgress = true;
+
+                    fetch("/warning", {
+                        method: "POST"
+                    })
+
+                    .then(function (response) {
+
+                        if (!response.ok) {
+                            throw new Error("Warning request failed");
+                        }
+
+                        return response.json();
+
+                    })
+
+                    .then(function (data) {
+
+                        console.log("Warning", data.warnings);
+
+                        showWarning(
+                            data.warnings,
+                            "You switched away from the exam. " +
+                            "Please return to the exam."
+                        );
+
+                        if (data.submit) {
+
+                            console.log(
+                                "Third warning - Exam submitted"
+                            );
+
+                            monitoringActive = false;
+
+                            stopFaceMonitoring();
+
+                            clearInterval(timerInterval);
+                            timerInterval = null;
+
+                            warningMessage.textContent =
+                                "Warning 3/3: Your exam has been submitted.";
+
+                            warningOk.style.display = "none";
+                            reenterFullscreen.style.display = "none";
+
+                            setTimeout(function () {
+                                window.location.href = "/result";
+                            }, 2000);
+
+                        }
+
+                    })
+
+                    .catch(function (error) {
+
+                        console.error("Warning error:", error);
+
+                    })
+
+                    .finally(function () {
+
+                        warningRequestInProgress = false;
+
+                    });
+
+                } else {
+
+                    console.log("Student returned to the exam");
+
+                    tabSwitchInProgress = false;
+
+                    if (
+                        !document.fullscreenElement &&
+                        monitoringActive
+                    ) {
+
+                        console.log(
+                            "Student returned without fullscreen"
+                        );
+
+                        showFullscreenWarning(
+                            currentWarningNumber
+                        );
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        // 14. FOCUS LOSS DETECTION
+
+        window.addEventListener("blur", function () {
+
+            if (!monitoringActive) {
+                return;
+            }
+
+            // TAB_SWITCH already handles hidden documents.
+            if (document.hidden) {
+                return;
+            }
+
+            console.log("Exam window lost focus");
+
+            fetch("/log_event", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    event_type: "FOCUS_LOSS",
+                    details: "Exam window lost focus"
+                })
+
+            }).catch(function (error) {
+
+                console.error(
+                    "Focus event logging error:",
+                    error
+                );
+
+            });
+
+        });
+
+
+        // 15. NEXT QUESTION WITHOUT PAGE RELOAD
+
+        examForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const selectedOption =
+                    document.querySelector(
+                        'input[name="answer"]:checked'
+                    );
+
+                if (!selectedOption) {
+                    return;
+                }
+
+                const formData = new FormData();
+
+                formData.append(
+                    "answer",
+                    selectedOption.value
+                );
+
+                try {
+
+                    const response = await fetch(
+                        "/next_question",
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error(
+                            "Could not load the next question"
+                        );
+                    }
+
+                    const data = await response.json();
+
+                    // Exam finished.
+                    if (data.finished) {
+
+                        monitoringActive = false;
+
+                        stopFaceMonitoring();
+
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+
+                        window.location.href = "/result";
+
+                        return;
+                    }
+
+                    // Display the next question.
+                    questionText.textContent = data.question;
+
+                    optionsContainer.innerHTML = "";
+
+                    data.options.forEach(function (option) {
+
+                        const input =
+                            document.createElement("input");
+
+                        input.type = "radio";
+                        input.name = "answer";
+                        input.value = option;
+                        input.required = true;
+
+                        const label =
+                            document.createTextNode(" " + option);
+
+                        optionsContainer.appendChild(input);
+                        optionsContainer.appendChild(label);
+                        optionsContainer.appendChild(
+                            document.createElement("br")
+                        );
+
+                    });
+
+                } catch (error) {
+
+                    console.error(
+                        "Error loading next question:",
+                        error
+                    );
+
+                }
+
+            }
+        );
+
+
+        // 16. START EXAM
+
+        startExamFullscreen.addEventListener(
+            "click",
+            async function () {
+
+                try {
+
+                    await document.documentElement.requestFullscreen();
+
+                    monitoringActive = true;
+
+                    examStartScreen.style.display = "none";
+                    examContent.style.display = "block";
+
+                    console.log(
+                        "Exam started and monitoring active"
+                    );
+
+                    startTimer();
+
+                    // Camera startup also starts continuous
+                    // face monitoring after the first frame.
+                    startCamera();
+
+                } catch (error) {
+
+                    console.error(
+                        "Could not start fullscreen:",
+                        error
+                    );
+
+                }
+
+            }
+        );
+
+
+        // 17. FULLSCREEN CHANGE DETECTION
+
+        document.addEventListener(
+            "fullscreenchange",
+            function () {
+
+                if (document.fullscreenElement) {
+
+                    console.log("Student entered fullscreen");
+
+                    if (fullscreenWarningTimer !== null) {
+
+                        clearTimeout(fullscreenWarningTimer);
+
+                        fullscreenWarningTimer = null;
+
+                    }
+
+                    return;
+                }
+
+                if (!monitoringActive) {
+                    return;
+                }
+
+                console.log(
+                    "Fullscreen exited - checking reason"
+                );
+
+                if (fullscreenWarningTimer !== null) {
+                    clearTimeout(fullscreenWarningTimer);
+                }
+
+                fullscreenWarningTimer = setTimeout(
+                    function () {
+
+                        fullscreenWarningTimer = null;
+
+                        if (document.hidden) {
+
+                            console.log(
+                                "Fullscreen exited because of tab switch"
+                            );
+
+                            return;
+                        }
+
+                        console.log(
+                            "Student manually exited fullscreen"
+                        );
+                        captureEvidence("Fullscreen exit");
+
+                        fetch("/log_event", {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                event_type: "FULLSCREEN_EXIT",
+                                details: "Student exited fullscreen"
+                            })
+
+                        }).catch(function (error) {
+
+                            console.error(
+                                "Fullscreen event logging error:",
+                                error
+                            );
+
+                        });
+
+
+                        if (warningRequestInProgress) {
+                            return;
+                        }
+
+                        warningRequestInProgress = true;
+
+                        fetch("/warning", {
+                            method: "POST"
+                        })
+
+                        .then(function (response) {
+
+                            if (!response.ok) {
+                                throw new Error(
+                                    "Warning request failed"
+                                );
+                            }
+
+                            return response.json();
+
+                        })
+
+                        .then(function (data) {
+
+                            console.log("Warning", data.warnings);
+
+                            showFullscreenWarning(data.warnings);
+
+                            if (data.submit) {
+
+                                console.log(
+                                    "Third warning - Exam submitted"
+                                );
+
+                                monitoringActive = false;
+
+                                stopFaceMonitoring();
+
+                                clearInterval(timerInterval);
+                                timerInterval = null;
+
+                                warningMessage.textContent =
+                                    "Warning 3/3: Your exam has been submitted.";
+
+                                warningOk.style.display = "none";
+                                reenterFullscreen.style.display = "none";
+
+                                setTimeout(function () {
+                                    window.location.href = "/result";
+                                }, 2000);
+
+                            }
+
+                        })
+
+                        .catch(function (error) {
+
+                            console.error("Warning error:", error);
+
+                        })
+
+                        .finally(function () {
+
+                            warningRequestInProgress = false;
+
+                        });
+
+                    },
+                    300
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

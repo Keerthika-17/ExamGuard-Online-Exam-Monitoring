@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Exam Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Online Exam Monitoring Platform</h1>
+    <img src="{{ url_for('static', filename='images/college_logo.png') }}" alt="College Logo">
+    <hr>
+
+    <h2>Student Dashboard</h2>
+    <h2>Exam Instructions</h2>
+
+<ol>
+    <li>Keep your webcam ON.</li>
+    <li>Do not switch tabs.</li>
+    <li>Submit before the timer ends.</li>
+</ol>
+
+<h2>Requirements</h2>
+
+<ul>
+    <li>Laptop</li>
+    <li>Webcam</li>
+    <li>Stable Internet</li>
+</ul>
+
+    <h3>Welcome!</h3>
+
+    <p>
+        Welcome to our first Flask webpage.<br>
+        We are building an AI-powered Online Exam Monitoring System.
+    </p>
+
+    <p>
+        <b>Warning:</b> Do not switch tabs.<br>
+        <i>Good Luck!</i><br>
+        <u>Read all instructions carefully.</u>
+    </p>
+    <button>Start Exam</button>
+
+    <br><br>
+
+    <a href="/instructions">
+    <button>View Instructions</button>
+    </a>
+
+<h2>Student Login</h2>
+
+<form action="/login"
+      method="POST">
+
+<label>Name:</label>
+<input type="text"
+       name="username"
+       placeholder="Enter Name">
+
+<br><br>
+
+<label>Password:</label>
+<input type="password"
+       name="password"
+       placeholder="Enter Password">
+
+<br><br>
+
+<button type="submit">
+    Login
+</button>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<CodeBlock language="gitignore" editable>
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+Virtual environment
+venv/
+.venv/
+env/
+Environment variables and secrets
+.env
+.env.*
+Database
+*.db
+*.sqlite
+*.sqlite3
+Generated files
+*.log
+*.csv
+instance/
+Captured images and user data
+uploads/
+captured_faces/
+static/captures/
+IDE
+.vscode/
+.idea/
+</CodeBlock>
+api key.txt
